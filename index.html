@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 Months ♥</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card">
+      <header class="top">
+        <h1>Happy 8 Months, <span class="name">My Tiara</span> ♥</h1>
+        <p class="sub">Happy 8 months, my love</p>
+      </header>
+
+      <div class="scene" aria-hidden="true">
+        <div class="glow"></div>
+
+        <div class="candle">
+          <div class="wax"></div>
+          <div class="wick"></div>
+          <div class="flame"></div>
+        </div>
+
+        <div class="table"></div>
+
+        <div class="decor">
+          <span class="mini-heart">♥</span>
+          <span class="mini-heart">♥</span>
+          <span class="mini-heart">♥</span>
+        </div>
+      </div>
+
+      <div class="note">
+        <p>
+          To my Tiara,
+          I love you so much and even if we're halfway across the world from each other, 
+          I still wanted to make you feel special and make something for you baby.
+          
+        </p>
+
+        <p>
+          I know you like to overthink sometimes about whether or not I love you but I promise you I always have and always will.
+          In fact, every day that we are apart just makes me more sure about you because I care about you more than anything in the world.
+          No matter what, I'll always be yours and I’m not going anywhere.
+        </p>
+
+        <p class="sig">— Your Ryuichi ♥</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="giftBtn" type="button">Open your gift 🎁</button>
+        <button class="btn ghost" id="moreHearts" type="button">More hearts ✨</button>
+      </div>
+
+      <div class="gift" id="giftBox" aria-live="polite">
+        <div class="gift-inner">
+          <div class="gift-title">Your gift:</div>
+          <div class="gift-text">ask your boyfriend</div>
+          <div class="gift-mini">♥</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const heartsRoot = document.querySelector(".hearts");
+    const giftBtn = document.getElementById("giftBtn");
+    const giftBox = document.getElementById("giftBox");
+    const moreHearts = document.getElementById("moreHearts");
+
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+
+    function spawnHeart(count = 1) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+
+        const size = rand(10, 22);
+        const left = rand(0, 100);
+        const duration = rand(7, 14);
+
+        h.style.left = left + "vw";
+        h.style.width = size + "px";
+        h.style.height = size + "px";
+        h.style.animationDuration = duration + "s";
+
+        const colors = ["#ff3b6e", "#d1003f", "#ff6b91", "#ff2f5a"];
+        h.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        heartsRoot.appendChild(h);
+        setTimeout(() => h.remove(), duration * 1000 + 300);
+      }
+    }
+
+    // Ambient hearts
+    setInterval(() => spawnHeart(1), 450);
+    spawnHeart(14);
+
+    moreHearts.addEventListener("click", () => spawnHeart(20));
+
+    giftBtn.addEventListener("click", () => {
+      giftBox.classList.toggle("show");
+      if (giftBox.classList.contains("show")) spawnHeart(18);
+    });
+
+    // Click card creates small heart burst (cute effect)
+    document.querySelector(".card").addEventListener("click", (e) => {
+      if (e.target.tagName.toLowerCase() === "button") return;
+      spawnHeart(6);
+    });
+  </script>
+</body>
+</html>
